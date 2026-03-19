@@ -41,41 +41,39 @@ class ProductModel
     //Insert data query
 
     public function insertProduct($post, $files)
-    {
+{
+    $product_name = mysqli_real_escape_string($this->conn, $post['product_name']);
+    $price = $post['price'];
+    $description = mysqli_real_escape_string($this->conn, $post['description']);
+    $status = mysqli_real_escape_string($this->conn, $post['status']);
+    $brand_id = $post['brand_id'];
 
-        $product_name = $post['product_name'];
-        $price = $post['price'];
-        $description = $post['description'];
-        $status = $post['status'];
-        $brand_id = $post['brand_id'];
+    //insert data first 
+    $sql = "INSERT INTO db_product(product_name,price,description,status,brand_id) 
+    VALUES('$product_name','$price','$description','$status','$brand_id')";
+    
+    mysqli_query($this->conn, $sql);
 
+    //get id
+    $id = mysqli_insert_id($this->conn);
 
-        //insert data first 
-        $sql = "INSERT INTO db_product(product_name,price,description,status,brand_id) VALUES('$product_name','$price','$description','$status','$brand_id')";
-        mysqli_query($this->conn, $sql);
+    //image code
+    if (!empty($files['product_image']['name'])) {
 
-        //get id
-        $id = mysqli_insert_id($this->conn);
+        $filename = $files['product_image']['name'];
+        $tmp = $files['product_image']['tmp_name'];
+        $ext = pathinfo($filename, PATHINFO_EXTENSION);
 
+        $product_name_clean = str_replace(" ", "_", strtolower($product_name));
+        $new_image = $id . "_img_" . $product_name_clean . "." . $ext;
 
-        //image code
-        if (!empty($files['product_image']['name'])) {
+        move_uploaded_file($tmp, __DIR__ . "/../../public/uploads/" . $new_image);
 
-            $filename = $files['product_image']['name'];
-            $tmp = $files['product_image']['tmp_name'];
-            $ext = pathinfo($filename, PATHINFO_EXTENSION);
-
-            $product_name_clean = str_replace(" ", "_", strtolower($product_name));
-            $new_image = $id . "_img_" . $product_name_clean . "." . $ext;
-
-            move_uploaded_file($tmp, __DIR__ . "/../../public/uploads/" . $new_image);
-
-            mysqli_query($this->conn, "UPDATE db_product SET product_image='$new_image' WHERE id='$id'");
-        }
-
-        return true;
-
+        mysqli_query($this->conn, "UPDATE db_product SET product_image='$new_image' WHERE id='$id'");
     }
+
+    return true;
+}
 
 
     //update query
@@ -167,6 +165,8 @@ class ProductModel
         return true;
     }
 
+
 }
+
 
 ?>

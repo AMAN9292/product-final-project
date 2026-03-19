@@ -7,33 +7,6 @@ $activeSubMenu = 'user_create';
 include __DIR__ . '/layout_header.php';
 ?>
 
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register</title>
-
-<link rel="stylesheet" href="../app/views/admin/assets/css/bootstrap.min.css">
-<link rel="stylesheet" href="../app/views/admin/assets/css/lineicons.css">
-<link rel="stylesheet" href="../app/views/admin/assets/css/main.css">
-
-</head>
-<body>
-
-<div id="preloader"><div class="spinner"></div></div>
-
-<div class="d-flex align-items-center justify-content-center" style="min-height:100vh;background:#f0fdf4;padding:20px 0;">
-
-<div class="card shadow-sm" style="width:100%;max-width:440px;border-radius:12px;overflow:hidden;">
-
-<div class="text-center p-4" style="background:#16a34a;">
-<div style="font-size:32px;color:#fff;">📝</div>
-<h5 class="text-white mt-2 mb-0 fw-bold">Create Account</h5>
-<p class="text-white mt-1 mb-0" style="font-size:13px;opacity:0.85;">Join us today</p>
-</div>
-
-<div class="card-body p-4"> -->
 
 <form method="POST" action="/product_admin/public/index.php?module=admin&action=user_store">
 

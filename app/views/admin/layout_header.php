@@ -60,7 +60,7 @@
         </a>
       </li>
 
-      <span class="divider"><hr /></span>
+      <span class="divider"><hr/></span>
 
       <!-- Products -->
       <li class="nav-item nav-item-has-children">

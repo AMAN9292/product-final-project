@@ -30,7 +30,7 @@ class AuthController
             $_SESSION['admin']      = $user['id'];
             $_SESSION['admin_email'] = $user['email'];
             $_SESSION['admin_name']  = $user['firstname'] . ' ' . $user['lastname'];
-            $_SESSION['success']    = "Welcome back, " . $user['firstname'] . "!";
+            $_SESSION['success']    = "Welcome tttt back, " . $user['firstname'] . "!";
             header("Location: index.php?module=admin");
             exit;
 

@@ -39,6 +39,30 @@ elseif ($module === 'admin') {
     require_once "../app/controllers/AdminController.php";
     $controller = new AdminController();
 
+    //Brand condition
+    if(in_array($action,['brands','brand_create','brand_store','brand_edit','brand_update','brand_delete']))
+        {
+            if($action==='brands'){
+                $controller->brands();
+            }
+            elseif($action==='brand_create'){
+                $controller->brandCreate(); 
+            }
+            elseif($action==='brand_store'){
+                $controller->brandStore();
+            }
+            elseif($action==='brand_edit'){
+                $controller->brandEdit();
+            }
+            elseif($action==='brand_update'){
+                $controller->brandUpdate();
+            }
+            elseif($action==='brand_delete'){
+                $controller->brandDelete();
+            }
+        }
+        else{
+
     switch ($action) {
         case 'products':       
             $controller->products();      
@@ -97,4 +121,5 @@ elseif ($module === 'admin') {
         default:               
         $controller->dashboard();
     }
+}
 }
